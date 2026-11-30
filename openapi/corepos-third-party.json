@@ -890,67 +890,61 @@
           {
             "name": "createdAt",
             "in": "query",
-            "description": "Only orders created exactly at this instant (ISO-8601). Prefer createdAtFrom/createdAtTo ranges.",
+            "description": "Only orders created exactly at this instant (milliseconds since the epoch). Prefer createdAtFrom/createdAtTo ranges.",
             "required": false,
             "schema": {
-              "type": "string",
-              "format": "date-time",
-              "description": "Only orders created exactly at this instant (ISO-8601). Prefer createdAtFrom/createdAtTo ranges."
+              "type": "integer",
+              "format": "int64"
             }
           },
           {
             "name": "createdAtFrom",
             "in": "query",
-            "description": "Only orders created at or after this instant (ISO-8601).",
+            "description": "Only orders created at or after this instant (milliseconds since the epoch).",
             "required": false,
             "schema": {
-              "type": "string",
-              "format": "date-time",
-              "description": "Only orders created at or after this instant (ISO-8601)."
+              "type": "integer",
+              "format": "int64"
             }
           },
           {
             "name": "createdAtTo",
             "in": "query",
-            "description": "Only orders created at or before this instant (ISO-8601).",
+            "description": "Only orders created at or before this instant (milliseconds since the epoch).",
             "required": false,
             "schema": {
-              "type": "string",
-              "format": "date-time",
-              "description": "Only orders created at or before this instant (ISO-8601)."
+              "type": "integer",
+              "format": "int64"
             }
           },
           {
             "name": "lastModified",
             "in": "query",
-            "description": "Only orders modified exactly at this instant (ISO-8601). Prefer lastModifiedFrom/lastModifiedTo ranges.",
+            "description": "Only orders modified exactly at this instant (milliseconds since the epoch). Prefer lastModifiedFrom/lastModifiedTo ranges.",
             "required": false,
             "schema": {
-              "type": "string",
-              "format": "date-time",
-              "description": "Only orders modified exactly at this instant (ISO-8601). Prefer lastModifiedFrom/lastModifiedTo ranges."
+              "type": "integer",
+              "format": "int64"
             }
           },
           {
             "name": "lastModifiedFrom",
             "in": "query",
-            "description": "Only orders modified at or after this instant (ISO-8601). Useful for incremental sync.",
+            "description": "Only orders modified at or after this instant (milliseconds since the epoch). Useful for incremental sync.",
             "required": false,
             "schema": {
-              "type": "string",
-              "format": "date-time",
-              "description": "Only orders modified at or after this instant (ISO-8601). Useful for incremental sync."
+              "type": "integer",
+              "format": "int64"
             }
           },
           {
             "name": "lastModifiedTo",
             "in": "query",
-            "description": "Only orders modified at or before this instant (ISO-8601).",
+            "description": "Only orders modified at or before this instant (milliseconds since the epoch).",
             "required": false,
             "schema": {
-              "type": "string",
-              "format": "date-time",
-              "description": "Only orders modified at or before this instant (ISO-8601)."
+              "type": "integer",
+              "format": "int64"
             }
           },
           {
@@ -1506,34 +1500,31 @@
           {
             "name": "lastModified",
             "in": "query",
-            "description": "Only items modified exactly at this instant (ISO-8601). Prefer lastModifiedFrom/lastModifiedTo ranges.",
+            "description": "Only items modified exactly at this instant (milliseconds since the epoch). Prefer lastModifiedFrom/lastModifiedTo ranges.",
             "required": false,
             "schema": {
-              "type": "string",
-              "format": "date-time",
-              "description": "Only items modified exactly at this instant (ISO-8601). Prefer lastModifiedFrom/lastModifiedTo ranges."
+              "type": "integer",
+              "format": "int64"
             }
           },
           {
             "name": "lastModifiedFrom",
             "in": "query",
-            "description": "Only items modified at or after this instant (ISO-8601). Useful for incremental sync.",
+            "description": "Only items modified at or after this instant (milliseconds since the epoch). Useful for incremental sync.",
             "required": false,
             "schema": {
-              "type": "string",
-              "format": "date-time",
-              "description": "Only items modified at or after this instant (ISO-8601). Useful for incremental sync."
+              "type": "integer",
+              "format": "int64"
             }
           },
           {
             "name": "lastModifiedTo",
             "in": "query",
-            "description": "Only items modified at or before this instant (ISO-8601).",
+            "description": "Only items modified at or before this instant (milliseconds since the epoch).",
             "required": false,
             "schema": {
-              "type": "string",
-              "format": "date-time",
-              "description": "Only items modified at or before this instant (ISO-8601)."
+              "type": "integer",
+              "format": "int64"
             }
           },
           {
@@ -1726,34 +1717,31 @@
           {
             "name": "lastModified",
             "in": "query",
-            "description": "Only discounts modified exactly at this instant (ISO-8601). Prefer lastModifiedFrom/lastModifiedTo ranges.",
+            "description": "Only discounts modified exactly at this instant (milliseconds since the epoch). Prefer lastModifiedFrom/lastModifiedTo ranges.",
             "required": false,
             "schema": {
-              "type": "string",
-              "format": "date-time",
-              "description": "Only discounts modified exactly at this instant (ISO-8601). Prefer lastModifiedFrom/lastModifiedTo ranges."
+              "type": "integer",
+              "format": "int64"
             }
           },
           {
             "name": "lastModifiedFrom",
             "in": "query",
-            "description": "Only discounts modified at or after this instant (ISO-8601). Useful for incremental sync.",
+            "description": "Only discounts modified at or after this instant (milliseconds since the epoch). Useful for incremental sync.",
             "required": false,
             "schema": {
-              "type": "string",
-              "format": "date-time",
-              "description": "Only discounts modified at or after this instant (ISO-8601). Useful for incremental sync."
+              "type": "integer",
+              "format": "int64"
             }
           },
           {
             "name": "lastModifiedTo",
             "in": "query",
-            "description": "Only discounts modified at or before this instant (ISO-8601).",
+            "description": "Only discounts modified at or before this instant (milliseconds since the epoch).",
             "required": false,
             "schema": {
-              "type": "string",
-              "format": "date-time",
-              "description": "Only discounts modified at or before this instant (ISO-8601)."
+              "type": "integer",
+              "format": "int64"
             }
           },
           {
@@ -1909,34 +1897,31 @@
           {
             "name": "lastModified",
             "in": "query",
-            "description": "Only charges modified exactly at this instant (ISO-8601). Prefer lastModifiedFrom/lastModifiedTo ranges.",
+            "description": "Only charges modified exactly at this instant (milliseconds since the epoch). Prefer lastModifiedFrom/lastModifiedTo ranges.",
             "required": false,
             "schema": {
-              "type": "string",
-              "format": "date-time",
-              "description": "Only charges modified exactly at this instant (ISO-8601). Prefer lastModifiedFrom/lastModifiedTo ranges."
+              "type": "integer",
+              "format": "int64"
             }
           },
           {
             "name": "lastModifiedFrom",
             "in": "query",
-            "description": "Only charges modified at or after this instant (ISO-8601). Useful for incremental sync.",
+            "description": "Only charges modified at or after this instant (milliseconds since the epoch). Useful for incremental sync.",
             "required": false,
             "schema": {
-              "type": "string",
-              "format": "date-time",
-              "description": "Only charges modified at or after this instant (ISO-8601). Useful for incremental sync."
+              "type": "integer",
+              "format": "int64"
             }
           },
           {
             "name": "lastModifiedTo",
             "in": "query",
-            "description": "Only charges modified at or before this instant (ISO-8601).",
+            "description": "Only charges modified at or before this instant (milliseconds since the epoch).",
             "required": false,
             "schema": {
-              "type": "string",
-              "format": "date-time",
-              "description": "Only charges modified at or before this instant (ISO-8601)."
+              "type": "integer",
+              "format": "int64"
             }
           },
           {
@@ -2088,34 +2073,31 @@
           {
             "name": "lastModified",
             "in": "query",
-            "description": "Only categories modified exactly at this instant (ISO-8601). Prefer lastModifiedFrom/lastModifiedTo ranges.",
+            "description": "Only categories modified exactly at this instant (milliseconds since the epoch). Prefer lastModifiedFrom/lastModifiedTo ranges.",
             "required": false,
             "schema": {
-              "type": "string",
-              "format": "date-time",
-              "description": "Only categories modified exactly at this instant (ISO-8601). Prefer lastModifiedFrom/lastModifiedTo ranges."
+              "type": "integer",
+              "format": "int64"
             }
           },
           {
             "name": "lastModifiedFrom",
             "in": "query",
-            "description": "Only categories modified at or after this instant (ISO-8601). Useful for incremental sync.",
+            "description": "Only categories modified at or after this instant (milliseconds since the epoch). Useful for incremental sync.",
             "required": false,
             "schema": {
-              "type": "string",
-              "format": "date-time",
-              "description": "Only categories modified at or after this instant (ISO-8601). Useful for incremental sync."
+              "type": "integer",
+              "format": "int64"
             }
           },
           {
             "name": "lastModifiedTo",
             "in": "query",
-            "description": "Only categories modified at or before this instant (ISO-8601).",
+            "description": "Only categories modified at or before this instant (milliseconds since the epoch).",
             "required": false,
             "schema": {
-              "type": "string",
-              "format": "date-time",
-              "description": "Only categories modified at or before this instant (ISO-8601)."
+              "type": "integer",
+              "format": "int64"
             }
           },
           {
@@ -2372,34 +2354,31 @@
           {
             "name": "date",
             "in": "query",
-            "description": "Only transactions that took place exactly at this instant (ISO-8601). Prefer dateFrom/dateTo ranges.",
+            "description": "Only transactions that took place exactly at this instant (milliseconds since the epoch). Prefer dateFrom/dateTo ranges.",
             "required": false,
             "schema": {
-              "type": "string",
-              "format": "date-time",
-              "description": "Only transactions that took place exactly at this instant (ISO-8601). Prefer dateFrom/dateTo ranges."
+              "type": "integer",
+              "format": "int64"
             }
           },
           {
             "name": "dateFrom",
             "in": "query",
-            "description": "Only transactions that took place at or after this instant (ISO-8601).",
+            "description": "Only transactions that took place at or after this instant (milliseconds since the epoch).",
             "required": false,
             "schema": {
-              "type": "string",
-              "format": "date-time",
-              "description": "Only transactions that took place at or after this instant (ISO-8601)."
+              "type": "integer",
+              "format": "int64"
             }
           },
           {
             "name": "dateTo",
             "in": "query",
-            "description": "Only transactions that took place at or before this instant (ISO-8601).",
+            "description": "Only transactions that took place at or before this instant (milliseconds since the epoch).",
             "required": false,
             "schema": {
-              "type": "string",
-              "format": "date-time",
-              "description": "Only transactions that took place at or before this instant (ISO-8601)."
+              "type": "integer",
+              "format": "int64"
             }
           },
           {
@@ -2820,10 +2799,10 @@
             "example": "e42c7662-902c-41d7-9c3c-ea8f567e74d2"
           },
           "createdAt": {
-            "type": "string",
-            "format": "date-time",
+            "type": "integer",
+            "format": "int64",
             "description": "When the change was made.",
-            "example": "2026-11-11T16:09:47.885Z"
+            "example": 1793016987885
           },
           "merchantId": {
             "type": "string",
@@ -3277,6 +3256,10 @@
             "description": "Whether taxes apply to this line item.",
             "example": true
           },
+          "weighing": {
+            "$ref": "#/components/schemas/LineItemWeighingDto",
+            "description": "The weighing the line was priced by, for items sold by weight; null for other items and for lines recorded without one."
+          },
           "totalPriceDiscounted": {
             "$ref": "#/components/schemas/PricePair",
             "description": "Cash/card total price after discounts. Present only when computed."
@@ -3316,6 +3299,80 @@
           "taxes",
           "totalPrice",
           "unitPrice"
+        ]
+      },
+      "LineItemWeighingDto": {
+        "type": "object",
+        "description": "The weighing a line item sold by weight was priced by, as the terminal recorded it. Weights are integers scaled by 'decimals': net 1235 with decimals 3 is 1.235. Third-party apps may record a weight of their own (SDK) but cannot record or change a weight the scale measured (SCALE).",
+        "properties": {
+          "source": {
+            "type": "string",
+            "description": "Where the weight came from: SCALE, MANUAL or SDK.",
+            "enum": [
+              "SCALE",
+              "MANUAL",
+              "SDK"
+            ],
+            "example": "SCALE"
+          },
+          "unit": {
+            "type": "string",
+            "description": "Unit the weights are in; matches the line item's unitType.",
+            "enum": [
+              "kg",
+              "lb",
+              "oz"
+            ],
+            "example": "lb"
+          },
+          "decimals": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Number of decimal places the weights are scaled by (0 to 6).",
+            "example": 3
+          },
+          "net": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Net weight, scaled by 'decimals'. Equals the line item quantity.",
+            "example": 1235
+          },
+          "gross": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Gross weight, scaled by 'decimals'; may equal net while tare is not supported.",
+            "example": 1235
+          },
+          "tare": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Tare weight, scaled by 'decimals'.",
+            "example": 0
+          },
+          "division": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Scale division (the smallest weight step), scaled by 'decimals'. May be omitted for scales with several weighing ranges.",
+            "example": 5
+          },
+          "weighedAt": {
+            "type": "integer",
+            "format": "int64",
+            "description": "When the item was weighed (milliseconds since the epoch).",
+            "example": 1793016987885
+          },
+          "metrologyVersion": {
+            "type": "string",
+            "description": "Version of the metrology (weighing) software that recorded the weight.",
+            "example": "1.0.0"
+          }
+        },
+        "required": [
+          "decimals",
+          "net",
+          "source",
+          "unit",
+          "weighedAt"
         ]
       },
       "OrderDiscountDto": {
@@ -3443,14 +3500,14 @@
             ]
           },
           "createdAt": {
-            "type": "string",
-            "format": "date-time",
-            "example": "2026-11-11T16:09:47.885Z"
+            "type": "integer",
+            "format": "int64",
+            "example": 1793016987885
           },
           "lastModified": {
-            "type": "string",
-            "format": "date-time",
-            "example": "2026-11-11T16:09:48.306Z"
+            "type": "integer",
+            "format": "int64",
+            "example": 1793016988306
           }
         },
         "required": [
@@ -3620,10 +3677,10 @@
             "example": 0
           },
           "date": {
-            "type": "string",
-            "format": "date-time",
-            "description": "When the transaction took place (ISO-8601).",
-            "example": "2026-11-11T16:12:05.214Z"
+            "type": "integer",
+            "format": "int64",
+            "description": "When the transaction took place (milliseconds since the epoch).",
+            "example": 1793017125214
           },
           "refundedTransactionId": {
             "type": "string",
@@ -3689,10 +3746,10 @@
             "example": "cashier@corner.store"
           },
           "lastModified": {
-            "type": "string",
-            "format": "date-time",
+            "type": "integer",
+            "format": "int64",
             "description": "When the employee last changed, its profile included.",
-            "example": "2026-11-11T16:09:48.306Z"
+            "example": 1793016988306
           }
         },
         "required": [
@@ -3804,16 +3861,16 @@
             "description": "Employee who handled the order, if recorded."
           },
           "createdAt": {
-            "type": "string",
-            "format": "date-time",
-            "description": "When the order was created (ISO-8601).",
-            "example": "2026-11-11T16:09:47.885Z"
+            "type": "integer",
+            "format": "int64",
+            "description": "When the order was created (milliseconds since the epoch).",
+            "example": 1793016987885
           },
           "lastModified": {
-            "type": "string",
-            "format": "date-time",
-            "description": "When the order was last modified (ISO-8601).",
-            "example": "2026-11-11T16:09:48.306Z"
+            "type": "integer",
+            "format": "int64",
+            "description": "When the order was last modified (milliseconds since the epoch).",
+            "example": 1793016988306
           },
           "isDeleted": {
             "type": "boolean",
@@ -3996,10 +4053,10 @@
             "example": 0
           },
           "date": {
-            "type": "string",
-            "format": "date-time",
-            "description": "When the transaction took place (ISO-8601).",
-            "example": "2026-11-11T16:12:05.214Z"
+            "type": "integer",
+            "format": "int64",
+            "description": "When the transaction took place (milliseconds since the epoch).",
+            "example": 1793017125214
           },
           "refundedTransactionId": {
             "type": "string",
@@ -4260,10 +4317,10 @@
             ]
           },
           "lastModified": {
-            "type": "string",
-            "format": "date-time",
-            "description": "Modification timestamp (ISO-8601). Defaults to the server time when omitted.",
-            "example": "2026-11-11T16:09:48.306Z"
+            "type": "integer",
+            "format": "int64",
+            "description": "Modification timestamp (milliseconds since the epoch). Defaults to the server time when omitted.",
+            "example": 1793016988306
           },
           "isAvailable": {
             "type": "boolean",
@@ -4301,16 +4358,16 @@
             "example": "Hot drinks"
           },
           "createdAt": {
-            "type": "string",
-            "format": "date-time",
-            "description": "When the category was created (ISO-8601).",
-            "example": "2026-11-11T16:09:47.885Z"
+            "type": "integer",
+            "format": "int64",
+            "description": "When the category was created (milliseconds since the epoch).",
+            "example": 1793016987885
           },
           "lastModified": {
-            "type": "string",
-            "format": "date-time",
-            "description": "When the category was last modified (ISO-8601).",
-            "example": "2026-11-11T16:09:48.306Z"
+            "type": "integer",
+            "format": "int64",
+            "description": "When the category was last modified (milliseconds since the epoch).",
+            "example": 1793016988306
           },
           "isDeleted": {
             "type": "boolean",
@@ -4361,16 +4418,16 @@
             "example": true
           },
           "createdAt": {
-            "type": "string",
-            "format": "date-time",
-            "description": "When the charge was created (ISO-8601).",
-            "example": "2026-11-11T16:09:47.885Z"
+            "type": "integer",
+            "format": "int64",
+            "description": "When the charge was created (milliseconds since the epoch).",
+            "example": 1793016987885
           },
           "lastModified": {
-            "type": "string",
-            "format": "date-time",
-            "description": "When the charge was last modified (ISO-8601).",
-            "example": "2026-11-11T16:09:48.306Z"
+            "type": "integer",
+            "format": "int64",
+            "description": "When the charge was last modified (milliseconds since the epoch).",
+            "example": 1793016988306
           },
           "isDeleted": {
             "type": "boolean",
@@ -4508,16 +4565,16 @@
             ]
           },
           "createdAt": {
-            "type": "string",
-            "format": "date-time",
-            "description": "When the item was created (ISO-8601).",
-            "example": "2026-11-11T16:09:47.885Z"
+            "type": "integer",
+            "format": "int64",
+            "description": "When the item was created (milliseconds since the epoch).",
+            "example": 1793016987885
           },
           "lastModified": {
-            "type": "string",
-            "format": "date-time",
-            "description": "When the item was last modified (ISO-8601).",
-            "example": "2026-11-11T16:09:48.306Z"
+            "type": "integer",
+            "format": "int64",
+            "description": "When the item was last modified (milliseconds since the epoch).",
+            "example": 1793016988306
           },
           "isAvailable": {
             "type": "boolean",
@@ -4582,10 +4639,10 @@
             "example": "PERCENTAGE"
           },
           "lastModified": {
-            "type": "string",
-            "format": "date-time",
-            "description": "Modification timestamp (ISO-8601). Defaults to the server time when omitted.",
-            "example": "2026-11-11T16:09:48.306Z"
+            "type": "integer",
+            "format": "int64",
+            "description": "Modification timestamp (milliseconds since the epoch). Defaults to the server time when omitted.",
+            "example": 1793016988306
           },
           "isActive": {
             "type": "boolean",
@@ -4626,10 +4683,10 @@
             "example": 725
           },
           "lastModified": {
-            "type": "string",
-            "format": "date-time",
-            "description": "Modification timestamp (ISO-8601). Defaults to the server time when omitted.",
-            "example": "2026-11-11T16:09:48.306Z"
+            "type": "integer",
+            "format": "int64",
+            "description": "Modification timestamp (milliseconds since the epoch). Defaults to the server time when omitted.",
+            "example": 1793016988306
           },
           "isDefault": {
             "type": "boolean",
@@ -4655,10 +4712,10 @@
             "example": "Hot drinks"
           },
           "lastModified": {
-            "type": "string",
-            "format": "date-time",
-            "description": "Modification timestamp (ISO-8601). Defaults to the server time when omitted.",
-            "example": "2026-11-11T16:09:48.306Z"
+            "type": "integer",
+            "format": "int64",
+            "description": "Modification timestamp (milliseconds since the epoch). Defaults to the server time when omitted.",
+            "example": 1793016988306
           }
         },
         "required": [
@@ -4753,14 +4810,14 @@
             ]
           },
           "createdAt": {
-            "type": "string",
-            "format": "date-time",
-            "example": "2026-11-11T16:09:47.885Z"
+            "type": "integer",
+            "format": "int64",
+            "example": 1793016987885
           },
           "lastModified": {
-            "type": "string",
-            "format": "date-time",
-            "example": "2026-11-11T16:09:48.306Z"
+            "type": "integer",
+            "format": "int64",
+            "example": 1793016988306
           }
         },
         "required": [
@@ -4900,10 +4957,10 @@
             "example": 0
           },
           "date": {
-            "type": "string",
-            "format": "date-time",
-            "description": "When the transaction took place (ISO-8601).",
-            "example": "2026-11-11T16:12:05.214Z"
+            "type": "integer",
+            "format": "int64",
+            "description": "When the transaction took place (milliseconds since the epoch).",
+            "example": 1793017125214
           },
           "refundedTransactionId": {
             "type": "string",
@@ -4975,10 +5032,10 @@
             "example": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI2NGI4ZGE2ZiIsImV4cCI6MTc5MzAyMDU4N30.Xk3pQ9vR2tB7mZ1cN8wL4yH6sJ0dF5gA"
           },
           "accessTokenExpiration": {
-            "type": "string",
-            "format": "date-time",
-            "description": "When the access token expires (ISO-8601).",
-            "example": "2026-11-11T17:09:47.885Z"
+            "type": "integer",
+            "format": "int64",
+            "description": "When the access token expires (milliseconds since the epoch).",
+            "example": 1793020587885
           },
           "refreshToken": {
             "type": "string",
@@ -4986,10 +5043,10 @@
             "example": "rt_2b8e4c1f9a7d3e6b0c5a8f2d4e1b7c9a"
           },
           "refreshTokenExpiration": {
-            "type": "string",
-            "format": "date-time",
-            "description": "When the refresh token expires (ISO-8601).",
-            "example": "2026-12-11T16:09:47.885Z"
+            "type": "integer",
+            "format": "int64",
+            "description": "When the refresh token expires (milliseconds since the epoch).",
+            "example": 1795608987885
           }
         },
         "required": [
@@ -5153,16 +5210,16 @@
             ]
           },
           "createdAt": {
-            "type": "string",
-            "format": "date-time",
-            "description": "Creation timestamp (ISO-8601). Defaults to the server time when omitted.",
-            "example": "2026-11-11T16:09:47.885Z"
+            "type": "integer",
+            "format": "int64",
+            "description": "Creation timestamp (milliseconds since the epoch). Defaults to the server time when omitted.",
+            "example": 1793016987885
           },
           "lastModified": {
-            "type": "string",
-            "format": "date-time",
-            "description": "Modification timestamp (ISO-8601). Defaults to the server time when omitted.",
-            "example": "2026-11-11T16:09:48.306Z"
+            "type": "integer",
+            "format": "int64",
+            "description": "Modification timestamp (milliseconds since the epoch). Defaults to the server time when omitted.",
+            "example": 1793016988306
           },
           "isAvailable": {
             "type": "boolean",
@@ -5230,16 +5287,16 @@
             "example": "PERCENTAGE"
           },
           "createdAt": {
-            "type": "string",
-            "format": "date-time",
-            "description": "Creation timestamp (ISO-8601). Defaults to the server time when omitted.",
-            "example": "2026-11-11T16:09:47.885Z"
+            "type": "integer",
+            "format": "int64",
+            "description": "Creation timestamp (milliseconds since the epoch). Defaults to the server time when omitted.",
+            "example": 1793016987885
           },
           "lastModified": {
-            "type": "string",
-            "format": "date-time",
-            "description": "Modification timestamp (ISO-8601). Defaults to the server time when omitted.",
-            "example": "2026-11-11T16:09:48.306Z"
+            "type": "integer",
+            "format": "int64",
+            "description": "Modification timestamp (milliseconds since the epoch). Defaults to the server time when omitted.",
+            "example": 1793016988306
           },
           "isActive": {
             "type": "boolean",
@@ -5292,16 +5349,16 @@
             "example": true
           },
           "createdAt": {
-            "type": "string",
-            "format": "date-time",
-            "description": "When the discount was created (ISO-8601).",
-            "example": "2026-11-11T16:09:47.885Z"
+            "type": "integer",
+            "format": "int64",
+            "description": "When the discount was created (milliseconds since the epoch).",
+            "example": 1793016987885
           },
           "lastModified": {
-            "type": "string",
-            "format": "date-time",
-            "description": "When the discount was last modified (ISO-8601).",
-            "example": "2026-11-11T16:09:48.306Z"
+            "type": "integer",
+            "format": "int64",
+            "description": "When the discount was last modified (milliseconds since the epoch).",
+            "example": 1793016988306
           },
           "isDeleted": {
             "type": "boolean",
@@ -5351,16 +5408,16 @@
             "minimum": 0
           },
           "createdAt": {
-            "type": "string",
-            "format": "date-time",
-            "description": "Creation timestamp (ISO-8601). Defaults to the server time when omitted.",
-            "example": "2026-11-11T16:09:47.885Z"
+            "type": "integer",
+            "format": "int64",
+            "description": "Creation timestamp (milliseconds since the epoch). Defaults to the server time when omitted.",
+            "example": 1793016987885
           },
           "lastModified": {
-            "type": "string",
-            "format": "date-time",
-            "description": "Modification timestamp (ISO-8601). Defaults to the server time when omitted.",
-            "example": "2026-11-11T16:09:48.306Z"
+            "type": "integer",
+            "format": "int64",
+            "description": "Modification timestamp (milliseconds since the epoch). Defaults to the server time when omitted.",
+            "example": 1793016988306
           },
           "isDefault": {
             "type": "boolean",
@@ -5393,16 +5450,16 @@
             "example": "Hot drinks"
           },
           "createdAt": {
-            "type": "string",
-            "format": "date-time",
-            "description": "Creation timestamp (ISO-8601). Defaults to the server time when omitted.",
-            "example": "2026-11-11T16:09:47.885Z"
+            "type": "integer",
+            "format": "int64",
+            "description": "Creation timestamp (milliseconds since the epoch). Defaults to the server time when omitted.",
+            "example": 1793016987885
           },
           "lastModified": {
-            "type": "string",
-            "format": "date-time",
-            "description": "Modification timestamp (ISO-8601). Defaults to the server time when omitted.",
-            "example": "2026-11-11T16:09:48.306Z"
+            "type": "integer",
+            "format": "int64",
+            "description": "Modification timestamp (milliseconds since the epoch). Defaults to the server time when omitted.",
+            "example": 1793016988306
           }
         },
         "required": [
@@ -5523,10 +5580,10 @@
             "example": "CHIP"
           },
           "date": {
-            "type": "string",
-            "format": "date-time",
-            "description": "When the transaction took place (ISO-8601).",
-            "example": "2026-11-11T16:12:05.214Z"
+            "type": "integer",
+            "format": "int64",
+            "description": "When the transaction took place (milliseconds since the epoch).",
+            "example": 1793017125214
           },
           "amount": {
             "type": "integer",
@@ -5534,17 +5591,17 @@
             "description": "Amount of the transaction, in the smallest currency unit (e.g. cents).",
             "example": 360
           },
-          "orderId": {
-            "type": "string",
-            "format": "uuid",
-            "description": "UUID of the order this transaction belongs to, if any.",
-            "example": "bab295a4-2408-4e9c-ab99-1cffad3c8ac1"
-          },
           "transactionId": {
             "type": "string",
             "format": "uuid",
             "description": "Unique UUID identifier of the transaction.",
             "example": "7e1c3b9a-4d2f-4a6e-9b81-5c0f2e7d3a64"
+          },
+          "orderId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "UUID of the order this transaction belongs to, if any.",
+            "example": "bab295a4-2408-4e9c-ab99-1cffad3c8ac1"
           },
           "refNumber": {
             "type": "string",
@@ -5803,10 +5860,10 @@
             "example": false
           },
           "billingStartTime": {
-            "type": "string",
-            "format": "date-time",
-            "description": "When billing started for this merchant and application (ISO-8601).",
-            "example": "2026-11-11T16:09:47.885Z"
+            "type": "integer",
+            "format": "int64",
+            "description": "When billing started for this merchant and application (milliseconds since the epoch).",
+            "example": 1793016987885
           },
           "status": {
             "type": "string",
@@ -6285,10 +6342,10 @@
             "example": "com.example.loyalty"
           },
           "lastModified": {
-            "type": "string",
-            "format": "date-time",
+            "type": "integer",
+            "format": "int64",
             "description": "When the app was last changed.",
-            "example": "2026-11-11T16:09:48.306Z"
+            "example": 1793016988306
           }
         },
         "required": [
@@ -6308,10 +6365,10 @@
             "description": "The app."
           },
           "installedAt": {
-            "type": "string",
-            "format": "date-time",
+            "type": "integer",
+            "format": "int64",
             "description": "When the merchant installed the app.",
-            "example": "2026-11-11T16:09:47.885Z"
+            "example": 1793016987885
           }
         },
         "required": [
@@ -6416,10 +6473,10 @@
                     "example": "e42c7662-902c-41d7-9c3c-ea8f567e74d2"
                   },
                   "createdAt": {
-                    "type": "string",
-                    "format": "date-time",
+                    "type": "integer",
+                    "format": "int64",
                     "description": "When the change was made.",
-                    "example": "2026-11-11T16:09:47.885Z"
+                    "example": 1793016987885
                   },
                   "merchantId": {
                     "type": "string",
@@ -6559,10 +6616,10 @@
                     "example": "e42c7662-902c-41d7-9c3c-ea8f567e74d2"
                   },
                   "createdAt": {
-                    "type": "string",
-                    "format": "date-time",
+                    "type": "integer",
+                    "format": "int64",
                     "description": "When the change was made.",
-                    "example": "2026-11-11T16:09:47.885Z"
+                    "example": 1793016987885
                   },
                   "merchantId": {
                     "type": "string",
@@ -6702,10 +6759,10 @@
                     "example": "e42c7662-902c-41d7-9c3c-ea8f567e74d2"
                   },
                   "createdAt": {
-                    "type": "string",
-                    "format": "date-time",
+                    "type": "integer",
+                    "format": "int64",
                     "description": "When the change was made.",
-                    "example": "2026-11-11T16:09:47.885Z"
+                    "example": 1793016987885
                   },
                   "merchantId": {
                     "type": "string",
@@ -6845,10 +6902,10 @@
                     "example": "bab295a4-2408-4e9c-ab99-1cffad3c8ac1"
                   },
                   "createdAt": {
-                    "type": "string",
-                    "format": "date-time",
+                    "type": "integer",
+                    "format": "int64",
                     "description": "When the change was made.",
-                    "example": "2026-11-11T16:09:47.885Z"
+                    "example": 1793016987885
                   },
                   "merchantId": {
                     "type": "string",
@@ -7018,10 +7075,10 @@
                     "example": "bab295a4-2408-4e9c-ab99-1cffad3c8ac1"
                   },
                   "createdAt": {
-                    "type": "string",
-                    "format": "date-time",
+                    "type": "integer",
+                    "format": "int64",
                     "description": "When the change was made.",
-                    "example": "2026-11-11T16:09:47.885Z"
+                    "example": 1793016987885
                   },
                   "merchantId": {
                     "type": "string",
@@ -7191,10 +7248,10 @@
                     "example": "bab295a4-2408-4e9c-ab99-1cffad3c8ac1"
                   },
                   "createdAt": {
-                    "type": "string",
-                    "format": "date-time",
+                    "type": "integer",
+                    "format": "int64",
                     "description": "When the change was made.",
-                    "example": "2026-11-11T16:09:47.885Z"
+                    "example": 1793016987885
                   },
                   "merchantId": {
                     "type": "string",
@@ -7364,10 +7421,10 @@
                     "example": "0dde8c66-4e7e-44da-9a92-409e526ec5ac"
                   },
                   "createdAt": {
-                    "type": "string",
-                    "format": "date-time",
+                    "type": "integer",
+                    "format": "int64",
                     "description": "When the change was made.",
-                    "example": "2026-11-11T16:09:47.885Z"
+                    "example": 1793016987885
                   },
                   "merchantId": {
                     "type": "string",
@@ -7417,10 +7474,10 @@
                         "example": "EMPLOYEE"
                       },
                       "lastModified": {
-                        "type": "string",
-                        "format": "date-time",
+                        "type": "integer",
+                        "format": "int64",
                         "description": "When the employee was last changed.",
-                        "example": "2026-11-11T16:09:48.306Z"
+                        "example": 1793016988306
                       }
                     },
                     "required": [
@@ -7526,10 +7583,10 @@
                     "example": "0dde8c66-4e7e-44da-9a92-409e526ec5ac"
                   },
                   "createdAt": {
-                    "type": "string",
-                    "format": "date-time",
+                    "type": "integer",
+                    "format": "int64",
                     "description": "When the change was made.",
-                    "example": "2026-11-11T16:09:47.885Z"
+                    "example": 1793016987885
                   },
                   "merchantId": {
                     "type": "string",
@@ -7579,10 +7636,10 @@
                         "example": "EMPLOYEE"
                       },
                       "lastModified": {
-                        "type": "string",
-                        "format": "date-time",
+                        "type": "integer",
+                        "format": "int64",
                         "description": "When the employee was last changed.",
-                        "example": "2026-11-11T16:09:48.306Z"
+                        "example": 1793016988306
                       }
                     },
                     "required": [
@@ -7688,10 +7745,10 @@
                     "example": "64b8da6f-8563-4926-9c6e-8a369687e8e2"
                   },
                   "createdAt": {
-                    "type": "string",
-                    "format": "date-time",
+                    "type": "integer",
+                    "format": "int64",
                     "description": "When the change was made.",
-                    "example": "2026-11-11T16:09:47.885Z"
+                    "example": 1793016987885
                   },
                   "merchantId": {
                     "type": "string",
@@ -7817,10 +7874,10 @@
                     "example": "64b8da6f-8563-4926-9c6e-8a369687e8e2"
                   },
                   "createdAt": {
-                    "type": "string",
-                    "format": "date-time",
+                    "type": "integer",
+                    "format": "int64",
                     "description": "When the change was made.",
-                    "example": "2026-11-11T16:09:47.885Z"
+                    "example": 1793016987885
                   },
                   "merchantId": {
                     "type": "string",
