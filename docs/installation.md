@@ -42,7 +42,7 @@ android {
 
 ### 1. Add Dependencies
 
-Add the CorePOS SDK to your `app/build.gradle` file:
+The SDK is published to Maven Central as `net.csiworks.corepos:corepos-sdk`. Make sure `mavenCentral()` is in your repositories, then add the CorePOS SDK to your `app/build.gradle` file. Replace `<version>` with the latest SDK release from [Maven Central](https://central.sonatype.com/artifact/net.csiworks.corepos/corepos-sdk):
 
 <Tabs>
 
@@ -50,7 +50,43 @@ Add the CorePOS SDK to your `app/build.gradle` file:
 
 ```kotlin title="android/build.gradle"
 dependencies {
-  implementation("com.coreposnow:sdk:0.1.4-RC1")
+  implementation("net.csiworks.corepos:corepos-sdk:<version>")
+}
+```
+</TabItem>
+
+<TabItem value="groovy" label="Gradle (Groovy)">
+
+```gradle title="android/build.gradle"
+dependencies {
+  implementation 'net.csiworks.corepos:corepos-sdk:<version>'
+}
+```
+
+</TabItem>
+
+</Tabs>
+
+#### Alternative: AAR File
+
+Copy the SDK `.aar` file of each build variant into your app's `libs` folder and add it for that variant:
+
+```gradle title="android/build.gradle"
+dependencies {
+  prodImplementation files("libs/corepos-sdk-prodRelease-<version>.aar")
+  sandboxImplementation files("libs/corepos-sdk-sandboxRelease-<version>.aar")
+}
+```
+
+#### Alternative: Earlier Coordinates
+
+<Tabs>
+
+<TabItem value="kts" label="Gradle (Kotlin)" default>
+
+```kotlin title="android/build.gradle"
+dependencies {
+  implementation("com.coreposnow:sdk:<version>")
 }
 ```
 </TabItem> 
@@ -59,7 +95,7 @@ dependencies {
 
 ```gradle title="android/build.gradle"
 dependencies {
-  implementation 'com.coreposnow:sdk:0.1.4-RC1'
+  implementation 'com.coreposnow:sdk:<version>'
 }
 ```
 
