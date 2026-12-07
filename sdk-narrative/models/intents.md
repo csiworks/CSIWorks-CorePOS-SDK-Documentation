@@ -23,6 +23,7 @@ The `Intents` object contains constants for CorePOS SDK intent actions, extras, 
 - `ACTION_MERCHANT_TENDER`: Broadcast when a merchant tender action is initiated **[Used in Tender connector]**
 - `ACTION_MERCHANT_ACTION`: Broadcast when a custom merchant action is triggered
 - `ACTION_BARCODE_HANDLED `: Broadcast sent from third-party apps after barcode processing. This allows the CorePOS to track which third-party apps processed the barcode, as well as the status of their processing. **[Used by third-party apps to report barcode handling results]**
+- `ACTION_RECEIPT_PRINTED`: Broadcast after CorePOS has printed a receipt. See [Receipt Printed Event](#receipt-printed-event)
 
 ## Extra Data Descriptions
 
@@ -31,6 +32,7 @@ The `Intents` object contains constants for CorePOS SDK intent actions, extras, 
 - `EXTRA_CLIENT_ID` (String): Unique ID from your system (e.g., a payment or transaction ID) **[Used in Tender connector - Optional outgoing extra]**
 - `EXTRA_NOTE` (String): Notes about the payment or optional order notes **[Used in Tender connector - Incoming/outgoing extra]**
 - `EXTRA_ORDER_ID` (String): CorePOS order UUID **[Used in Tender connector - Incoming extra]**
+- `EXTRA_IS_REPRINT` (Boolean): `true` when the printed receipt is a reprint, `false` for the first print at checkout **[Extra of `ACTION_RECEIPT_PRINTED`]**
 - `EXTRA_CASH_AMOUNT` (Double): Total cash amount in the smallest currency unit (e.g., cents) **[Used in Tender connector - Incoming extra]**
 - `EXTRA_CARD_AMOUNT` (Double): Total card amount in the smallest currency unit (e.g., cents) **[Used in Tender connector - Incoming extra]**
 - `EXTRA_CASH_TAX_AMOUNT` (Double): Portion of the amount that is cash tax, in smallest unit **[Used in Tender connector - Incoming extra]**
@@ -150,3 +152,83 @@ class MainActivity : AppCompatActivity() {
     }
 }
 ```
+
+## Receipt Printed Event
+
+`ACTION_RECEIPT_PRINTED` (`com.corepos.intent.action.RECEIPT_PRINTED`) tells third-party apps that CorePOS has printed a receipt, so they can act on the printed receipt itself, for example print their own coupon for the order, instead of guessing from payment events.
+
+### When It Is Sent
+
+- Once for every receipt CorePOS prints: an order receipt or a transaction receipt, at checkout or as a reprint from the order or transaction history.
+- Only after the printer has printed the receipt. It is not sent when printing fails, when the device has no printer, or for a test print from the printer settings.
+- By CorePOS 1.6.0 and later. Earlier versions never send it.
+
+### Payload
+
+| Extra | Type | Description |
+|---|---|---|
+| `EXTRA_ORDER_ID` | String | UUID of the order the receipt belongs to. Use it with `OrderConnector.getOrder` to read the order |
+| `EXTRA_IS_REPRINT` | Boolean | `true` when the receipt is a reprint, `false` for the first print at checkout |
+
+### Subscribing
+
+CorePOS delivers the event to every app that has a receiver for this action, whatever the app's `targetSdkVersion`. Each receiver gets it once per printed receipt. Use one of two receivers:
+
+- **Manifest receiver**: receives the event even when your app is not running. It must be declared with `android:exported="true"`.
+- **Runtime receiver**: receives the event only while it is registered, for example while one of your screens is open. Register it as exported.
+
+#### Manifest Receiver
+
+```xml title="AndroidManifest.xml"
+<receiver
+    android:name=".ReceiptPrintedReceiver"
+    android:exported="true">
+    <intent-filter>
+        <action android:name="com.corepos.intent.action.RECEIPT_PRINTED" />
+    </intent-filter>
+</receiver>
+```
+
+```kotlin
+class ReceiptPrintedReceiver : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) {
+        if (intent.action != Intents.ACTION_RECEIPT_PRINTED) return
+        val orderId = intent.getStringExtra(Intents.EXTRA_ORDER_ID) ?: return
+        val isReprint = intent.getBooleanExtra(Intents.EXTRA_IS_REPRINT, false)
+
+        // onReceive runs on the main thread and must return quickly:
+        // hand network calls and printing over to WorkManager
+        val work = OneTimeWorkRequestBuilder<ReceiptPrintedWorker>()
+            .setInputData(workDataOf("orderId" to orderId, "isReprint" to isReprint))
+            .build()
+        WorkManager.getInstance(context).enqueue(work)
+    }
+}
+```
+
+#### Runtime Receiver
+
+```kotlin
+private val receiptPrintedReceiver = ReceiptPrintedReceiver()
+
+override fun onStart() {
+    super.onStart()
+    ContextCompat.registerReceiver(
+        this,
+        receiptPrintedReceiver,
+        IntentFilter(Intents.ACTION_RECEIPT_PRINTED),
+        ContextCompat.RECEIVER_EXPORTED
+    )
+}
+
+override fun onStop() {
+    super.onStop()
+    unregisterReceiver(receiptPrintedReceiver)
+}
+```
+
+:::caution Important Notes
+- Android does not deliver broadcasts to an app that was installed but never opened, or that the user force-stopped. Open your app once after installing it.
+- Use either a manifest receiver or a runtime receiver for this action. With both, your app gets every event twice.
+- Reprints send the event again for the same order, with `EXTRA_IS_REPRINT` set to `true`. If your app must act once per order, check this extra or deduplicate by `EXTRA_ORDER_ID`.
+:::
